@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLKOUT UK - Founding Member Verification</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header-logo {
+            width: 120px;
+            height: auto;
+            margin-bottom: 20px;
+            filter: brightness(0) invert(1);
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .member-select {
+            margin-bottom: 30px;
+        }
+
+        .member-select label {
+            display: block;
+            font-size: 18px;
+            font-weight: 600;
+            color: #1e3a8a;
+            margin-bottom: 10px;
+        }
+
+        .member-select select {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .member-select select:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .verification-form {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+
+        .verification-form.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .member-info {
+            background: #f0f9ff;
+            border-left: 4px solid #3b82f6;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+        }
+
+        .member-info h2 {
+            color: #1e3a8a;
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .member-info p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1e3a8a;
+            margin: 25px 0 15px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .affiliation-box {
+            background: #fefefe;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .affiliation-box h4 {
+            color: #1e3a8a;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .affiliation-box p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .status-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .status-btn {
+            flex: 1;
+            min-width: 100px;
+            padding: 10px 15px;
+            border: 2px solid #e5e7eb;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .status-btn:hover {
+            border-color: #3b82f6;
+            background: #f0f9ff;
+        }
+
+        .status-btn.selected-correct {
+            background: #dcfce7;
+            border-color: #22c55e;
+            color: #166534;
+        }
+
+        .status-btn.selected-remove {
+            background: #fee2e2;
+            border-color: #ef4444;
+            color: #991b1b;
+        }
+
+        .status-btn.selected-update {
+            background: #fef3c7;
+            border-color: #f59e0b;
+            color: #92400e;
+        }
+
+        .date-update {
+            display: none;
+            margin-top: 12px;
+            padding: 12px;
+            background: #fffbeb;
+            border-radius: 6px;
+        }
+
+        .date-update.show {
+            display: block;
+        }
+
+        .date-update input {
+            width: 100%;
+            padding: 8px 12px;
+            margin-top: 8px;
+            border: 1px solid #e5e7eb;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .no-affiliations {
+            background: #f9fafb;
+            border: 2px dashed #d1d5db;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            color: #6b7280;
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .additional-section {
+            margin-top: 25px;
+        }
+
+        .additional-section textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            resize: vertical;
+            transition: all 0.3s;
+        }
+
+        .additional-section textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #3b82f6 0%, #1e3a8a 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .result-box {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background: #dcfce7;
+            border: 2px solid #22c55e;
+            border-radius: 8px;
+        }
+
+        .result-box.show {
+            display: block;
+        }
+
+        .result-box h3 {
+            color: #166534;
+            margin-bottom: 12px;
+        }
+
+        .result-box pre {
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #1f2937;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .copy-btn {
+            margin-top: 12px;
+            padding: 10px 20px;
+            background: #22c55e;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .copy-btn:hover {
+            background: #16a34a;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 30px 20px;
+            }
+            .header h1 {
+                font-size: 24px;
+            }
+            .content {
+                padding: 20px;
+            }
+            .status-options {
+                flex-direction: column;
+            }
+            .status-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="data:image/webp;base64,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" class="header-logo" alt="BLKOUT UK Logo"><h1>BLKOUT UK</h1>
+            <p><strong>Founding Member Verification</strong></p>
+            <p style="margin-top: 10px; font-size: 14px;">Please verify your organizational affiliations for our Community Benefit Society application</p>
+        </div>
+
+        <div class="content">
+            <div class="member-select">
+                <label for="member-dropdown">Select Your Name:</label>
+                <select id="member-dropdown">
+                    <option value="">-- Choose Your Name --</option>
+                    <option value="rob">Rob Berkeley MBE</option>
+                    <option value="gideon">Gideon Benaim</option>
+                    <option value="reuben">Reuben Silungwe</option>
+                    <option value="olamide">Olamide Adesanya</option>
+                    <option value="jeaneric">Jean-Eric Nkurikiye</option>
+                    <option value="lloyd">Lloyd Young</option>
+                    <option value="nathan">Nathan Lewis</option>
+                    <option value="cardew">Cardew Jackson-Cole</option>
+                    <option value="gerrard">Gerrard Martin</option>
+                </select>
+            </div>
+
+            <!-- Rob Berkeley -->
+            <div id="form-rob" class="verification-form">
+                <div class="member-info">
+                    <h2>Rob Berkeley MBE</h2>
+                    <p>Please review and verify your organizational affiliations below</p>
+                </div>
+
+                <div class="section-title">Companies House Directorships</div>
+                
+                <div class="affiliation-box" data-id="rob-1">
+                    <h4>THE BLACK BOY JOY CLUB CIC</h4>
+                    <p><strong>Company #15558551</strong><br>Director, Appointed: 07/03/2025 – Current</p>
+                    <div class="status-options">
+                        <button class="status-btn" onclick="selectStatus(this, 'rob-1', 'correct')">✓ Correct</button>
+                        <button class="status-btn" onclick="selectStatus(this, 'rob-1', 'remove')">✗ Remove</button>
+                        <button class="status-btn" onclick="selectStatus(this, 'rob-1', 'update')">✎ Update Dates</button>
+                    </div>
+                    <div class="date-update" id="update-rob-1">
+                        <input type="text" placeholder="Corrected appointment date" />
+                        <input type="text" placeholder="Resignation date (if applicable)" />
+                    </div>
+                </div>
+
+                <div class="section-title">Charity Trusteeships</div>
+                
+                <div class="affiliation-box" data-id="rob-2">
+                    <h4>BARING FOUNDATION</h4>
+                    <p><strong>Charity #258583</strong><br>Trustee, Appointed: 18/03/2013 – 17/06/2025</p>
+                    <div class="status-options">
+                        <button class="status-btn" onclick="selectStatus(this, 'rob-2', 'correct')">✓ Correct</button>
+                        <button class="status-btn" onclick="selectStatus(this, 'rob-2', 'remove')">✗ Remove</button>
+                        <button class="status-btn" onclick="selectStatus(this, 'rob-2', 'update')">✎ Update Dates</button>
+                    </div>
+                    <div class="date-update" id="update-rob-2">
+                        <input type="text" placeholder="Corrected appointment date" />
+                        <input type="text" placeholder="Corrected resignation date" />
+                    </div>
+                </div>
+
+                <div class="affiliation-box" data-id="rob-3">
+                    <h4>DOC SOCIETY CHARITABLE TRUST</h4>
+                    <p><strong>Charity #1183934</strong><br>Trustee, Appointed: 16/06/2019 – Current</p>
+                    <div class="status-options">
+                        <button class="status-btn" onclick="selectStatus(this, 'rob-3', 'correct')">✓ Correct</button>
+                        <button class="status-btn" onclick="selectStatus(this, 'rob-3', 'remove')">✗ Remove</button>
+                        <button class="status-btn" onclick="selectStatus(this, 'rob-3', 'update')">✎ Update Dates</button>
+                    </div>
+                    <div class="date-update" id="update-rob-3">
+                        <input type="text" placeholder="Corrected appointment date" />
+                        <input type="text" placeholder="Resignation date (if applicable)" />
+                    </div>
+                </div>
+
+                <div class="additional-section">
+                    <div class="section-title">Additional Affiliations</div>
+                    <p style="color: #64748b; margin-bottom: 12px; font-size: 14px;">
+                        List any directorships, trusteeships, or board positions not shown above (from the last 3 years):
+                    </p>
+                    <textarea id="additional-rob" placeholder="Organization name, Role, Company/Charity number, Appointment date, Resignation date (if applicable)"></textarea>
+                </div>
+
+                <button class="submit-btn" onclick="generateResponse('rob')">Generate Verification Response</button>
+                
+                <div id="result-rob" class="result-box">
+                    <h3>✓ Copy and send this via WhatsApp:</h3>
+                    <pre id="response-rob"></pre>
+                    <button class="copy-btn" onclick="copyResponse('rob')">📋 Copy to Clipboard</button>
+                </div>
+            </div>
+
+            <!-- Gideon Benaim -->
+            <div id="form-gideon" class="verification-form">
+                <div class="member-info">
+                    <h2>Gideon Benaim</h2>
+                    <p>Please review and verify your organizational affiliations below</p>
+                </div>
+
+                <div class="no-affiliations">
+                    No formal Companies House, charity, or FCA appointments found for D.O.B. December 1961.
+                </div>
+
+                <div class="additional-section">
+                    <div class="section-title">Additional Affiliations</div>
+                    <p style="color: #64748b; margin-bottom: 12px; font-size: 14px;">
+                        List any directorships, trusteeships, or board positions you hold or have held in the last 3 years:
+                    </p>
+                    <textarea id="additional-gideon" placeholder="Organization name, Role, Company/Charity number, Appointment date, Resignation date (if applicable)"></textarea>
+                </div>
+
+                <button class="submit-btn" onclick="generateResponse('gideon')">Generate Verification Response</button>
+                
+                <div id="result-gideon" class="result-box">
+                    <h3>✓ Copy and send this via WhatsApp:</h3>
+                    <pre id="response-gideon"></pre>
+                    <button class="copy-btn" onclick="copyResponse('gideon')">📋 Copy to Clipboard</button>
+                </div>
+            </div>
+
+            <!-- Reuben Silungwe -->
+            <div id="form-reuben" class="verification-form">
+                <div class="member-info">
+                    <h2>Reuben Silungwe</h2>
+                    <p>Please review and verify your organizational affiliations below</p>
+                </div>
+
+                <div class="no-affiliations">
+                    No formal Companies House, charity, or FCA appointments found for D.O.B. February 1985.
+                </div>
+
+                <div class="additional-section">
+                    <div class="section-title">Additional Affiliations</div>
+                    <p style="color: #64748b; margin-bottom: 12px; font-size: 14px;">
+                        List any directorships, trusteeships, or board positions you hold or have held in the last 3 years:
+                    </p>
+                    <textarea id="additional-reuben" placeholder="Organization name, Role, Company/Charity number, Appointment date, Resignation date (if applicable)"></textarea>
+                </div>
+
+                <button class="submit-btn" onclick="generateResponse('reuben')">Generate Verification Response</button>
+                
+                <div id="result-reuben" class="result-box">
+                    <h3>✓ Copy and send this via WhatsApp:</h3>
+                    <pre id="response-reuben"></pre>
+                    <button class="copy-btn" onclick="copyResponse('reuben')">📋 Copy to Clipboard</button>
+                </div>
+            </div>
+
+            <!-- Olamide Adesanya -->
+            <div id="form-olamide" class="verification-form">
+                <div class="member-info">
+                    <h2>Olamide Adesanya</h2>
+                    <p>Please review and verify your organizational affiliations below</p>
+                </div>
+
+                <div class="section-title">Companies House Directorships</div>
+                
+                <div class="affiliation-box" data-id="ola-1">
+                    <h4>THE REEL HAPPY HOUR PODCAST SHOW LTD</h4>
+                    <p><strong>Company #14499903</strong><br>Director, Appointed: 23/12/2022 – Current</p>
+                    <div class="status-options">
+                        <button class="status-btn" onclick="selectStatus(this, 'ola-1', 'correct')">✓ Correct</button>
+                        <button class="status-btn" onclick="selectStatus(this, 'ola-1', 'remove')">✗ Remove</button>
+                        <button class="status-btn" onclick="selectStatus(this, 'ola-1', 'update')">✎ Update Dates</button>
+                    </div>
+                    <div class="date-update" id="update-ola-1">
+                        <input type="text" placeholder="Corrected appointment date" />
+                        <input type="text" placeholder="Resignation date (if applicable)" />
+                    </div>
+                </div>
+
+                <div class="affiliation-box" data-id="ola-2">
+                    <h4>OPULENCE BEAUTY LOUNGE LTD</h4>
+                    <p><strong>Company #15653965</strong><br>Director, Appointed: 23/05/2024 – Current</p>
+                    <div class="status-options">
+                        <button class="status-btn" onclick="selectStatus(this, 'ola-2', 'correct')">✓ Correct</button>
+                        <button class="status-btn" onclick="selectStatus(this, 'ola-2', 'remove')">✗ Remove</button>
+                        <button class="status-btn" onclick="selectStatus(this, 'ola-2', 'update')">✎ Update Dates</button>
+                    </div>
+                    <div class="date-update" id="update-ola-2">
+                        <input type="text" placeholder="Corrected appointment date" />
+                        <input type="text" placeholder="Resignation date (if applicable)" />
+                    </div>
+                </div>
+
+                <div class="additional-section">
+                    <div class="section-title">Additional Affiliations</div>
+                    <p style="color: #64748b; margin-bottom: 12px; font-size: 14px;">
+                        List any directorships, trusteeships, or board positions not shown above (from the last 3 years):
+                    </p>
+                    <textarea id="additional-olamide" placeholder="Organization name, Role, Company/Charity number, Appointment date, Resignation date (if applicable)"></textarea>
+                </div>
+
+                <button class="submit-btn" onclick="generateResponse('olamide')">Generate Verification Response</button>
+                
+                <div id="result-olamide" class="result-box">
+                    <h3>✓ Copy and send this via WhatsApp:</h3>
+                    <pre id="response-olamide"></pre>
+                    <button class="copy-btn" onclick="copyResponse('olamide')">📋 Copy to Clipboard</button>
+                </div>
+            </div>
+
+            <!-- Jean-Eric Nkurikiye -->
+            <div id="form-jeaneric" class="verification-form">
+                <div class="member-info">
+                    <h2>Jean-Eric Nkurikiye</h2>
+                    <p>Please review and verify your organizational affiliations below</p>
+                </div>
+
+                <div class="no-affiliations">
+                    No formal Companies House, charity, or FCA appointments found for D.O.B. February 1996.
+                </div>
+
+                <div class="additional-section">
+                    <div class="section-title">Additional Affiliations</div>
+                    <p style="color: #64748b; margin-bottom: 12px; font-size: 14px;">
+                        List any directorships, trusteeships, or board positions you hold or have held in the last 3 years:
+                    </p>
+                    <textarea id="additional-jeaneric" placeholder="Organization name, Role, Company/Charity number, Appointment date, Resignation date (if applicable)"></textarea>
+                </div>
+
+                <button class="submit-btn" onclick="generateResponse('jeaneric')">Generate Verification Response</button>
+                
+                <div id="result-jeaneric" class="result-box">
+                    <h3>✓ Copy and send this via WhatsApp:</h3>
+                    <pre id="response-jeaneric"></pre>
+                    <button class="copy-btn" onclick="copyResponse('jeaneric')">📋 Copy to Clipboard</button>
+                </div>
+            </div>
+
+            <!-- Lloyd Young -->
+            <div id="form-lloyd" class="verification-form">
+                <div class="member-info">
+                    <h2>Lloyd Young</h2>
+                    <p>Please review and verify your organizational affiliations below</p>
+                </div>
+
+                <div class="no-affiliations">
+                    No formal Companies House, charity, or FCA appointments found for D.O.B. February 1965.
+                </div>
+
+                <div class="additional-section">
+                    <div class="section-title">Additional Affiliations</div>
+                    <p style="color: #64748b; margin-bottom: 12px; font-size: 14px;">
+                        List any directorships, trusteeships, or board positions you hold or have held in the last 3 years:
+                    </p>
+                    <textarea id="additional-lloyd" placeholder="Organization name, Role, Company/Charity number, Appointment date, Resignation date (if applicable)"></textarea>
+                </div>
+
+                <button class="submit-btn" onclick="generateResponse('lloyd')">Generate Verification Response</button>
+                
+                <div id="result-lloyd" class="result-box">
+                    <h3>✓ Copy and send this via WhatsApp:</h3>
+                    <pre id="response-lloyd"></pre>
+                    <button class="copy-btn" onclick="copyResponse('lloyd')">📋 Copy to Clipboard</button>
+                </div>
+            </div>
+
+            <!-- Nathan Lewis -->
+            <div id="form-nathan" class="verification-form">
+                <div class="member-info">
+                    <h2>Nathan Lewis</h2>
+                    <p>Please review and verify your organizational affiliations below</p>
+                </div>
+
+                <div class="no-affiliations">
+                    No formal Companies House, charity, or FCA appointments found for D.O.B. September 1985.
+                </div>
+
+                <div class="additional-section">
+                    <div class="section-title">Additional Affiliations</div>
+                    <p style="color: #64748b; margin-bottom: 12px; font-size: 14px;">
+                        List any directorships, trusteeships, or board positions you hold or have held in the last 3 years:
+                    </p>
+                    <textarea id="additional-nathan" placeholder="Organization name, Role, Company/Charity number, Appointment date, Resignation date (if applicable)"></textarea>
+                </div>
+
+                <button class="submit-btn" onclick="generateResponse('nathan')">Generate Verification Response</button>
+                
+                <div id="result-nathan" class="result-box">
+                    <h3>✓ Copy and send this via WhatsApp:</h3>
+                    <pre id="response-nathan"></pre>
+                    <button class="copy-btn" onclick="copyResponse('nathan')">📋 Copy to Clipboard</button>
+                </div>
+            </div>
+
+            <!-- Cardew Jackson-Cole -->
+            <div id="form-cardew" class="verification-form">
+                <div class="member-info">
+                    <h2>Cardew Jackson-Cole</h2>
+                    <p>Please review and verify your organizational affiliations below</p>
+                </div>
+
+                <div class="section-title">Companies House Directorships</div>
+                
+                <div class="affiliation-box" data-id="car-1">
+                    <h4>NORTHANTS RAINBOW COLLECTIVE CIC</h4>
+                    <p><strong>Company #15134336</strong><br>Director, Appointed: 13/08/2023 – Current</p>
+                    <div class="status-options">
+                        <button class="status-btn" onclick="selectStatus(this, 'car-1', 'correct')">✓ Correct</button>
+                        <button class="status-btn" onclick="selectStatus(this, 'car-1', 'remove')">✗ Remove</button>
+                        <button class="status-btn" onclick="selectStatus(this, 'car-1', 'update')">✎ Update Dates</button>
+                    </div>
+                    <div class="date-update" id="update-car-1">
+                        <input type="text" placeholder="Corrected appointment date" />
+                        <input type="text" placeholder="Resignation date (if applicable)" />
+                    </div>
+                </div>
+
+                <div class="additional-section">
+                    <div class="section-title">Additional Affiliations</div>
+                    <p style="color: #64748b; margin-bottom: 12px; font-size: 14px;">
+                        List any directorships, trusteeships, or board positions not shown above (from the last 3 years):
+                    </p>
+                    <textarea id="additional-cardew" placeholder="Organization name, Role, Company/Charity number, Appointment date, Resignation date (if applicable)"></textarea>
+                </div>
+
+                <button class="submit-btn" onclick="generateResponse('cardew')">Generate Verification Response</button>
+                
+                <div id="result-cardew" class="result-box">
+                    <h3>✓ Copy and send this via WhatsApp:</h3>
+                    <pre id="response-cardew"></pre>
+                    <button class="copy-btn" onclick="copyResponse('cardew')">📋 Copy to Clipboard</button>
+                </div>
+            </div>
+
+            <!-- Gerrard Martin -->
+            <div id="form-gerrard" class="verification-form">
+                <div class="member-info">
+                    <h2>Gerrard Martin</h2>
+                    <p>Please review and verify your organizational affiliations below</p>
+                </div>
+
+                <div class="no-affiliations">
+                    No formal Companies House, charity, or FCA appointments found for D.O.B. June 1975.<br>
+                    Active in UK dance/arts sector in non-statutory professional roles.
+                </div>
+
+                <div class="additional-section">
+                    <div class="section-title">Additional Affiliations</div>
+                    <p style="color: #64748b; margin-bottom: 12px; font-size: 14px;">
+                        List any directorships, trusteeships, or board positions you hold or have held in the last 3 years:
+                    </p>
+                    <textarea id="additional-gerrard" placeholder="Organization name, Role, Company/Charity number, Appointment date, Resignation date (if applicable)"></textarea>
+                </div>
+
+                <button class="submit-btn" onclick="generateResponse('gerrard')">Generate Verification Response</button>
+                
+                <div id="result-gerrard" class="result-box">
+                    <h3>✓ Copy and send this via WhatsApp:</h3>
+                    <pre id="response-gerrard"></pre>
+                    <button class="copy-btn" onclick="copyResponse('gerrard')">📋 Copy to Clipboard</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Member selection
+        document.getElementById('member-dropdown').addEventListener('change', function() {
+            const forms = document.querySelectorAll('.verification-form');
+            forms.forEach(form => form.classList.remove('active'));
+            
+            const selectedMember = this.value;
+            if (selectedMember) {
+                document.getElementById('form-' + selectedMember).classList.add('active');
+            }
+        });
+
+        // Status selection
+        function selectStatus(btn, id, status) {
+            const parent = btn.parentElement;
+            const buttons = parent.querySelectorAll('.status-btn');
+            const updateDiv = document.getElementById('update-' + id);
+            
+            buttons.forEach(b => {
+                b.classList.remove('selected-correct', 'selected-remove', 'selected-update');
+            });
+            
+            btn.classList.add('selected-' + status);
+            btn.dataset.status = status;
+            
+            if (status === 'update' && updateDiv) {
+                updateDiv.classList.add('show');
+            } else if (updateDiv) {
+                updateDiv.classList.remove('show');
+            }
+        }
+
+        // Generate response
+        function generateResponse(member) {
+            let response = `VERIFICATION RESPONSE\n`;
+            response += `Member: ${getMemberName(member)}\n`;
+            response += `Date: ${new Date().toLocaleDateString('en-GB')}\n\n`;
+            
+            // Check affiliations
+            const affiliations = document.querySelectorAll(`#form-${member} .affiliation-box`);
+            let hasAffiliations = false;
+            
+            affiliations.forEach(aff => {
+                hasAffiliations = true;
+                const id = aff.dataset.id;
+                const name = aff.querySelector('h4').textContent;
+                const info = aff.querySelector('p').textContent;
+                const statusBtn = aff.querySelector('.status-btn.selected-correct, .status-btn.selected-remove, .status-btn.selected-update');
+                
+                if (statusBtn) {
+                    const status = statusBtn.dataset.status || 'correct';
+                    
+                    if (status === 'correct') {
+                        response += `✓ CONFIRMED:\n${name}\n${info}\n\n`;
+                    } else if (status === 'remove') {
+                        response += `✗ REMOVE:\n${name}\n${info}\nReason: This affiliation is incorrect\n\n`;
+                    } else if (status === 'update') {
+                        const updateDiv = document.getElementById('update-' + id);
+                        const inputs = updateDiv.querySelectorAll('input');
+                        response += `✎ UPDATE DATES:\n${name}\n`;
+                        if (inputs[0].value) response += `Corrected appointment: ${inputs[0].value}\n`;
+                        if (inputs[1].value) response += `Corrected resignation: ${inputs[1].value}\n`;
+                        response += `\n`;
+                    }
+                }
+            });
+            
+            if (!hasAffiliations) {
+                response += `No formal affiliations found in public registers.\n\n`;
+            }
+            
+            // Additional affiliations
+            const additional = document.getElementById(`additional-${member}`).value.trim();
+            if (additional) {
+                response += `ADDITIONAL AFFILIATIONS:\n${additional}\n\n`;
+            }
+            
+            response += `Verified by: ${getMemberName(member)}\n`;
+            response += `Timestamp: ${new Date().toLocaleString('en-GB')}`;
+            
+            document.getElementById(`response-${member}`).textContent = response;
+            document.getElementById(`result-${member}`).classList.add('show');
+            
+            // Scroll to result
+            document.getElementById(`result-${member}`).scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Copy to clipboard
+        function copyResponse(member) {
+            const text = document.getElementById(`response-${member}`).textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = event.target;
+                const originalText = btn.textContent;
+                btn.textContent = '✓ Copied!';
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                }, 2000);
+            });
+        }
+
+        // Helper function
+        function getMemberName(member) {
+            const names = {
+                'rob': 'Rob Berkeley MBE',
+                'gideon': 'Gideon Benaim',
+                'reuben': 'Reuben Silungwe',
+                'olamide': 'Olamide Adesanya',
+                'jeaneric': 'Jean-Eric Nkurikiye',
+                'lloyd': 'Lloyd Young',
+                'nathan': 'Nathan Lewis',
+                'cardew': 'Cardew Jackson-Cole',
+                'gerrard': 'Gerrard Martin'
+            };
+            return names[member] || member;
+        }
+    </script>
+</body>
+</html>
